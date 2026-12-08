@@ -1,5 +1,5 @@
 import java.util.Scanner;
-
+// test merge
 public class Main {
     public static void main(String[] args) {
         PengelolaData pd = new PengelolaData();   // inisialisasi data dummy
