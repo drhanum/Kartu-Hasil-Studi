@@ -1,0 +1,1131 @@
+{
+  "version": "32.8.3",
+  "pages": [
+    {
+      "id": "eqqcL7JfuC-ef8Pt-5AH",
+      "name": "Page-1",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-11",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-1",
+          "target": "I_BxtC6yQaIaMehqaEl2-9"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-1",
+          "type": "node",
+          "parent": "1",
+          "label": "mulai"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-10",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-4",
+          "target": "I_BxtC6yQaIaMehqaEl2-9",
+          "label": "invalid"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-15",
+          "type": "edge",
+          "parent": "1",
+          "source": "zOhQ2ul_9YjvZZMLn-QG-4",
+          "target": "I_BxtC6yQaIaMehqaEl2-14",
+          "label": "mahasiswa"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-4",
+          "type": "node",
+          "parent": "1",
+          "label": "check"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-12",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-9",
+          "target": "I_BxtC6yQaIaMehqaEl2-4"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-9",
+          "type": "node",
+          "parent": "1",
+          "label": "input username\ninput password",
+          "html": "input username<div>input password</div>"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-19",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-13",
+          "target": "I_BxtC6yQaIaMehqaEl2-17"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-13",
+          "type": "node",
+          "parent": "1",
+          "label": "menu : \n1. cetak khs\n2. download khs\n3. lihat khs\n0. kembali",
+          "html": "menu :&nbsp;<div>1. cetak khs</div><div>2. download khs</div><div>3. lihat khs</div><div>0. kembali</div>"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-29",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-14",
+          "target": "I_BxtC6yQaIaMehqaEl2-27"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-14",
+          "type": "node",
+          "parent": "1",
+          "label": "pilih periode :\n1. periode 20xx/20xx\n2. periode ...\n3. dst\n0. log out",
+          "html": "pilih periode :<br>1. periode 20xx/20xx<div>2. periode ...<br>3. dst</div><div>0. log out</div>"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-18",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-17",
+          "target": "I_BxtC6yQaIaMehqaEl2-13",
+          "label": "invalid input"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-23",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-17",
+          "target": "I_BxtC6yQaIaMehqaEl2-20",
+          "label": "1"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-24",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-17",
+          "target": "I_BxtC6yQaIaMehqaEl2-21",
+          "label": "2"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-25",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-17",
+          "target": "I_BxtC6yQaIaMehqaEl2-22",
+          "label": "3"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-17",
+          "type": "node",
+          "parent": "1",
+          "label": "check input"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-20",
+          "type": "node",
+          "parent": "1",
+          "label": "cetak"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-21",
+          "type": "node",
+          "parent": "1",
+          "label": "download"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-26",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-22",
+          "target": "I_BxtC6yQaIaMehqaEl2-13"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-22",
+          "type": "node",
+          "parent": "1",
+          "label": "perlihatkan khs"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-28",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-27",
+          "target": "I_BxtC6yQaIaMehqaEl2-14",
+          "label": "invalid"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-30",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-27",
+          "target": "I_BxtC6yQaIaMehqaEl2-13"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-27",
+          "type": "node",
+          "parent": "1",
+          "label": "check"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-32",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-33",
+          "target": "I_BxtC6yQaIaMehqaEl2-40"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-33",
+          "type": "node",
+          "parent": "1",
+          "label": "menu : \n1. cetak khs\n2. download khs\n3. lihat khs\n0. kembali",
+          "html": "menu :&nbsp;<div>1. cetak khs</div><div>2. download khs</div><div>3. lihat khs</div><div>0. kembali</div>"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-34",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-35",
+          "target": "I_BxtC6yQaIaMehqaEl2-47"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-35",
+          "type": "node",
+          "parent": "1",
+          "label": "pilih periode :\n1. periode 20xx/20xx\n2. periode ...\n3. dst\n0. log out",
+          "html": "pilih periode :<br>1. periode 20xx/20xx<div>2. periode ...<br>3. dst</div><div>0. log out</div>"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-36",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-40",
+          "target": "I_BxtC6yQaIaMehqaEl2-33",
+          "label": "invalid input"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-37",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-40",
+          "target": "I_BxtC6yQaIaMehqaEl2-41",
+          "label": "1"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-38",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-40",
+          "target": "I_BxtC6yQaIaMehqaEl2-42",
+          "label": "2"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-39",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-40",
+          "target": "I_BxtC6yQaIaMehqaEl2-44",
+          "label": "3"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-40",
+          "type": "node",
+          "parent": "1",
+          "label": "check input"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-41",
+          "type": "node",
+          "parent": "1",
+          "label": "cetak"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-42",
+          "type": "node",
+          "parent": "1",
+          "label": "download"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-43",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-44",
+          "target": "I_BxtC6yQaIaMehqaEl2-33"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-44",
+          "type": "node",
+          "parent": "1",
+          "label": "perlihatkan khs"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-45",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-47",
+          "target": "I_BxtC6yQaIaMehqaEl2-35",
+          "label": "invalid"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-53",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-47",
+          "target": "tZijaH66p701VluzXUns-50"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-47",
+          "type": "node",
+          "parent": "1",
+          "label": "check"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-50",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-51",
+          "target": "I_BxtC6yQaIaMehqaEl2-53"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-51",
+          "type": "node",
+          "parent": "1",
+          "label": "pilih mahasiswa :\n1. [masis 1]\n2. [masis 2]\n3. dst\n0. kembali",
+          "html": "pilih mahasiswa :<div>1. [masis 1]</div><div>2. [masis 2]</div><div>3. dst<br><div>0. kembali</div></div>"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-52",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-53",
+          "target": "I_BxtC6yQaIaMehqaEl2-51",
+          "label": "invalid"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-55",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-53",
+          "target": "I_BxtC6yQaIaMehqaEl2-33"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-53",
+          "type": "node",
+          "parent": "1",
+          "label": "check"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-85",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-57",
+          "target": "I_BxtC6yQaIaMehqaEl2-81"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-57",
+          "type": "node",
+          "parent": "1",
+          "label": "menu :\n1. lihat nilai\n2. input nilai\n3. edit nilai",
+          "html": "menu :<div>1. lihat nilai</div><div>2. input nilai</div><div>3. edit nilai</div>"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-76",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-58",
+          "target": "I_BxtC6yQaIaMehqaEl2-73"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-58",
+          "type": "node",
+          "parent": "1",
+          "label": "pilih mata kuliah :\n1. [matkul 1]\n2. [matkul 2]\n3. dst\n0. kembali",
+          "html": "pilih mata kuliah :<br>1. [matkul 1]<div>2. [matkul 2]</div><div>3. dst</div><div>0. kembali</div>"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-59",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-60",
+          "target": "I_BxtC6yQaIaMehqaEl2-62"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-60",
+          "type": "node",
+          "parent": "1",
+          "label": "pilih periode :\n1. periode 20xx/20xx\n2. periode ...\n3. dst\n0. log out",
+          "html": "pilih periode :<br>1. periode 20xx/20xx<div>2. periode ...<br>3. dst</div><div>0. log out</div>"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-61",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-62",
+          "target": "I_BxtC6yQaIaMehqaEl2-60",
+          "label": "invalid"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-6",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-62",
+          "target": "I_BxtC6yQaIaMehqaEl2-58"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-62",
+          "type": "node",
+          "parent": "1",
+          "label": "check"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-63",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-64",
+          "target": "I_BxtC6yQaIaMehqaEl2-66"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-64",
+          "type": "node",
+          "parent": "1",
+          "label": "pilih mahasiswa :\n1. [masis 1]\n2. [masis 2]\n3. dst\n0. kembali",
+          "html": "pilih mahasiswa :<div>1. [masis 1]</div><div>2. [masis 2]</div><div>3. dst<br><div>0. kembali</div></div>"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-65",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-66",
+          "target": "I_BxtC6yQaIaMehqaEl2-64",
+          "label": "invalid"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-86",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-66",
+          "target": "I_BxtC6yQaIaMehqaEl2-57"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-66",
+          "type": "node",
+          "parent": "1",
+          "label": "check"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-74",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-73",
+          "target": "I_BxtC6yQaIaMehqaEl2-58",
+          "label": "invalid"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-77",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-73",
+          "target": "I_BxtC6yQaIaMehqaEl2-64"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-73",
+          "type": "node",
+          "parent": "1",
+          "label": "check"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-87",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-81",
+          "target": "I_BxtC6yQaIaMehqaEl2-57",
+          "label": "invalid"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-92",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-81",
+          "target": "I_BxtC6yQaIaMehqaEl2-88"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-94",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-81",
+          "target": "I_BxtC6yQaIaMehqaEl2-90"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-36",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-81",
+          "target": "8IxZUSdVeR-JP-kl44mM-35"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-81",
+          "type": "node",
+          "parent": "1",
+          "label": "check input"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-96",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-88",
+          "target": "I_BxtC6yQaIaMehqaEl2-57"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-88",
+          "type": "node",
+          "parent": "1",
+          "label": "perlihatkan nilai"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-95",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-90",
+          "target": "I_BxtC6yQaIaMehqaEl2-91"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-90",
+          "type": "node",
+          "parent": "1",
+          "label": "tunjukan nilai lama"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-98",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-91",
+          "target": "I_BxtC6yQaIaMehqaEl2-57"
+        },
+        {
+          "id": "I_BxtC6yQaIaMehqaEl2-91",
+          "type": "node",
+          "parent": "1",
+          "label": "input nilai baru"
+        },
+        {
+          "id": "zOhQ2ul_9YjvZZMLn-QG-9",
+          "type": "edge",
+          "parent": "1",
+          "source": "zOhQ2ul_9YjvZZMLn-QG-3",
+          "target": "zOhQ2ul_9YjvZZMLn-QG-23",
+          "label": "dosen&nbsp;"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-45",
+          "type": "edge",
+          "parent": "1",
+          "source": "zOhQ2ul_9YjvZZMLn-QG-3",
+          "target": "tZijaH66p701VluzXUns-27"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-46",
+          "type": "node",
+          "parent": "tZijaH66p701VluzXUns-45",
+          "label": "kaprodi"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-47",
+          "type": "edge",
+          "parent": "1",
+          "source": "zOhQ2ul_9YjvZZMLn-QG-3",
+          "target": "8IxZUSdVeR-JP-kl44mM-2"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-48",
+          "type": "node",
+          "parent": "tZijaH66p701VluzXUns-47",
+          "label": "dekan"
+        },
+        {
+          "id": "zOhQ2ul_9YjvZZMLn-QG-3",
+          "type": "node",
+          "parent": "1",
+          "label": "1. dosen\n2. kaprodi\n3. dekan\n(sesuai database)",
+          "html": "1. dosen<br>2. kaprodi<br>3. dekan<br>(sesuai database)"
+        },
+        {
+          "id": "zOhQ2ul_9YjvZZMLn-QG-14",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "zOhQ2ul_9YjvZZMLn-QG-15",
+          "type": "node",
+          "parent": "zOhQ2ul_9YjvZZMLn-QG-14",
+          "label": "bpap"
+        },
+        {
+          "id": "zOhQ2ul_9YjvZZMLn-QG-4",
+          "type": "node",
+          "parent": "1",
+          "label": "apakah dosen/mahasiswa/bpap"
+        },
+        {
+          "id": "zOhQ2ul_9YjvZZMLn-QG-7",
+          "type": "edge",
+          "parent": "1",
+          "source": "zOhQ2ul_9YjvZZMLn-QG-4",
+          "target": "zOhQ2ul_9YjvZZMLn-QG-3"
+        },
+        {
+          "id": "zOhQ2ul_9YjvZZMLn-QG-8",
+          "type": "node",
+          "parent": "zOhQ2ul_9YjvZZMLn-QG-7",
+          "label": "dosen"
+        },
+        {
+          "id": "zOhQ2ul_9YjvZZMLn-QG-12",
+          "type": "edge",
+          "parent": "1",
+          "source": "I_BxtC6yQaIaMehqaEl2-4",
+          "target": "zOhQ2ul_9YjvZZMLn-QG-4"
+        },
+        {
+          "id": "zOhQ2ul_9YjvZZMLn-QG-17",
+          "type": "edge",
+          "parent": "1",
+          "source": "zOhQ2ul_9YjvZZMLn-QG-13"
+        },
+        {
+          "id": "zOhQ2ul_9YjvZZMLn-QG-13",
+          "type": "node",
+          "parent": "1",
+          "label": "pilih fakultas :\n1. [fakultas 1]\n2. [fakultas 2]\n3. dst",
+          "html": "pilih fakultas :<div>1. [fakultas 1]</div><div>2. [fakultas 2]</div><div>3. dst</div>"
+        },
+        {
+          "id": "zOhQ2ul_9YjvZZMLn-QG-20",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "zOhQ2ul_9YjvZZMLn-QG-22",
+          "type": "edge",
+          "parent": "1",
+          "target": "zOhQ2ul_9YjvZZMLn-QG-21"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-24",
+          "type": "edge",
+          "parent": "1",
+          "source": "tZijaH66p701VluzXUns-25",
+          "target": "tZijaH66p701VluzXUns-32"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-25",
+          "type": "node",
+          "parent": "1",
+          "label": "menu : \n1. cetak khs\n2. download khs\n3. lihat khs\n0. kembali",
+          "html": "menu :&nbsp;<div>1. cetak khs</div><div>2. download khs</div><div>3. lihat khs</div><div>0. kembali</div>"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-26",
+          "type": "edge",
+          "parent": "1",
+          "source": "tZijaH66p701VluzXUns-27",
+          "target": "tZijaH66p701VluzXUns-39"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-27",
+          "type": "node",
+          "parent": "1",
+          "label": "pilih periode :\n1. periode 20xx/20xx\n2. periode ...\n3. dst\n0. log out",
+          "html": "pilih periode :<br>1. periode 20xx/20xx<div>2. periode ...<br>3. dst</div><div>0. log out</div>"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-28",
+          "type": "edge",
+          "parent": "1",
+          "source": "tZijaH66p701VluzXUns-32",
+          "target": "tZijaH66p701VluzXUns-25",
+          "label": "invalid input"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-29",
+          "type": "edge",
+          "parent": "1",
+          "source": "tZijaH66p701VluzXUns-32",
+          "target": "tZijaH66p701VluzXUns-33",
+          "label": "1"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-30",
+          "type": "edge",
+          "parent": "1",
+          "source": "tZijaH66p701VluzXUns-32",
+          "target": "tZijaH66p701VluzXUns-34",
+          "label": "2"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-31",
+          "type": "edge",
+          "parent": "1",
+          "source": "tZijaH66p701VluzXUns-32",
+          "target": "tZijaH66p701VluzXUns-36",
+          "label": "3"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-32",
+          "type": "node",
+          "parent": "1",
+          "label": "check input"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-33",
+          "type": "node",
+          "parent": "1",
+          "label": "cetak"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-34",
+          "type": "node",
+          "parent": "1",
+          "label": "download"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-35",
+          "type": "edge",
+          "parent": "1",
+          "source": "tZijaH66p701VluzXUns-36",
+          "target": "tZijaH66p701VluzXUns-25"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-36",
+          "type": "node",
+          "parent": "1",
+          "label": "perlihatkan khs"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-37",
+          "type": "edge",
+          "parent": "1",
+          "source": "tZijaH66p701VluzXUns-39",
+          "target": "tZijaH66p701VluzXUns-27",
+          "label": "invalid"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-38",
+          "type": "edge",
+          "parent": "1",
+          "source": "tZijaH66p701VluzXUns-39",
+          "target": "tZijaH66p701VluzXUns-41"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-39",
+          "type": "node",
+          "parent": "1",
+          "label": "check"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-40",
+          "type": "edge",
+          "parent": "1",
+          "source": "tZijaH66p701VluzXUns-41",
+          "target": "tZijaH66p701VluzXUns-44"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-41",
+          "type": "node",
+          "parent": "1",
+          "label": "pilih mahasiswa :\n1. [masis 1]\n2. [masis 2]\n3. dst\n0. kembali",
+          "html": "pilih mahasiswa :<div>1. [masis 1]</div><div>2. [masis 2]</div><div>3. dst<br><div>0. kembali</div></div>"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-42",
+          "type": "edge",
+          "parent": "1",
+          "source": "tZijaH66p701VluzXUns-44",
+          "target": "tZijaH66p701VluzXUns-41",
+          "label": "invalid"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-43",
+          "type": "edge",
+          "parent": "1",
+          "source": "tZijaH66p701VluzXUns-44",
+          "target": "tZijaH66p701VluzXUns-25"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-44",
+          "type": "node",
+          "parent": "1",
+          "label": "check"
+        },
+        {
+          "id": "zOhQ2ul_9YjvZZMLn-QG-21",
+          "type": "node",
+          "parent": "1",
+          "label": "publish nilai, terus baru mahasiswa/dekan/kaprodi/dosen bisa lihat KHS"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-1",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-2",
+          "target": "8IxZUSdVeR-JP-kl44mM-4"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-3",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-4",
+          "target": "8IxZUSdVeR-JP-kl44mM-2",
+          "label": "invalid"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-5",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-4",
+          "target": "I_BxtC6yQaIaMehqaEl2-35"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-4",
+          "type": "node",
+          "parent": "1",
+          "label": "check"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-2",
+          "type": "node",
+          "parent": "1",
+          "label": "pilih prodi :\n1. [prodi 1]\n2. [prodi 2]\n3. dst\n0. log out",
+          "html": "pilih prodi :<div>1. [prodi 1]<div>2. [prodi 2]<br>3. dst</div><div>0. log out</div></div>"
+        },
+        {
+          "id": "zOhQ2ul_9YjvZZMLn-QG-24",
+          "type": "edge",
+          "parent": "1",
+          "source": "zOhQ2ul_9YjvZZMLn-QG-23",
+          "target": "I_BxtC6yQaIaMehqaEl2-60"
+        },
+        {
+          "id": "zOhQ2ul_9YjvZZMLn-QG-25",
+          "type": "node",
+          "parent": "zOhQ2ul_9YjvZZMLn-QG-24",
+          "label": "input nilai"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-28",
+          "type": "edge",
+          "parent": "1",
+          "source": "zOhQ2ul_9YjvZZMLn-QG-23",
+          "target": "8IxZUSdVeR-JP-kl44mM-10",
+          "label": "lihat bimbingan"
+        },
+        {
+          "id": "zOhQ2ul_9YjvZZMLn-QG-23",
+          "type": "node",
+          "parent": "1",
+          "label": "1. lihat KHS mahasiswa bimbingan\n2. matakuliah",
+          "html": "1. lihat KHS mahasiswa bimbingan<div>2. matakuliah</div>"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-49",
+          "type": "edge",
+          "parent": "1",
+          "source": "tZijaH66p701VluzXUns-50",
+          "target": "tZijaH66p701VluzXUns-52"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-50",
+          "type": "node",
+          "parent": "1",
+          "label": "pilih prodi: 1.prodi(a) 2.prodi(b) 3.prodi(c) dst"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-51",
+          "type": "edge",
+          "parent": "1",
+          "source": "tZijaH66p701VluzXUns-52",
+          "target": "tZijaH66p701VluzXUns-50",
+          "label": "invalid"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-54",
+          "type": "edge",
+          "parent": "1",
+          "source": "tZijaH66p701VluzXUns-52",
+          "target": "I_BxtC6yQaIaMehqaEl2-51"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-52",
+          "type": "node",
+          "parent": "1",
+          "label": "check"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-56",
+          "type": "node",
+          "parent": "1",
+          "label": "pilih prodi"
+        },
+        {
+          "id": "tZijaH66p701VluzXUns-58",
+          "type": "node",
+          "parent": "1",
+          "label": "pilih matkul"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-7",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-8",
+          "target": "8IxZUSdVeR-JP-kl44mM-15"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-8",
+          "type": "node",
+          "parent": "1",
+          "label": "menu : \n1. cetak khs\n2. download khs\n3. lihat khs\n0. kembali",
+          "html": "menu :&nbsp;<div>1. cetak khs</div><div>2. download khs</div><div>3. lihat khs</div><div>0. kembali</div>"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-9",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-10",
+          "target": "8IxZUSdVeR-JP-kl44mM-22"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-10",
+          "type": "node",
+          "parent": "1",
+          "label": "pilih periode :\n1. periode 20xx/20xx\n2. periode ...\n3. dst\n0. log out",
+          "html": "pilih periode :<br>1. periode 20xx/20xx<div>2. periode ...<br>3. dst</div><div>0. log out</div>"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-11",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-15",
+          "target": "8IxZUSdVeR-JP-kl44mM-8",
+          "label": "invalid input"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-12",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-15",
+          "target": "8IxZUSdVeR-JP-kl44mM-16",
+          "label": "1"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-13",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-15",
+          "target": "8IxZUSdVeR-JP-kl44mM-17",
+          "label": "2"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-14",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-15",
+          "target": "8IxZUSdVeR-JP-kl44mM-19",
+          "label": "3"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-15",
+          "type": "node",
+          "parent": "1",
+          "label": "check input"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-29",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-16",
+          "target": "8IxZUSdVeR-JP-kl44mM-8"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-16",
+          "type": "node",
+          "parent": "1",
+          "label": "cetak"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-30",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-17",
+          "target": "8IxZUSdVeR-JP-kl44mM-8"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-17",
+          "type": "node",
+          "parent": "1",
+          "label": "download"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-18",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-19",
+          "target": "8IxZUSdVeR-JP-kl44mM-8"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-19",
+          "type": "node",
+          "parent": "1",
+          "label": "perlihatkan khs"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-20",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-22",
+          "target": "8IxZUSdVeR-JP-kl44mM-10",
+          "label": "invalid"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-21",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-22",
+          "target": "8IxZUSdVeR-JP-kl44mM-24"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-22",
+          "type": "node",
+          "parent": "1",
+          "label": "check"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-23",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-24",
+          "target": "8IxZUSdVeR-JP-kl44mM-27"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-24",
+          "type": "node",
+          "parent": "1",
+          "label": "pilih mahasiswa :\n1. [masis 1]\n2. [masis 2]\n3. dst\n0. kembali",
+          "html": "pilih mahasiswa :<div>1. [masis 1]</div><div>2. [masis 2]</div><div>3. dst<br><div>0. kembali</div></div>"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-25",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-27",
+          "target": "8IxZUSdVeR-JP-kl44mM-24",
+          "label": "invalid"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-26",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-27",
+          "target": "8IxZUSdVeR-JP-kl44mM-8"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-27",
+          "type": "node",
+          "parent": "1",
+          "label": "check"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-31",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-32",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-33",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-34",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-38",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-35",
+          "target": "I_BxtC6yQaIaMehqaEl2-57"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-42",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-35",
+          "target": "8IxZUSdVeR-JP-kl44mM-40"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-35",
+          "type": "node",
+          "parent": "1",
+          "label": "for mahasiswa in matakuliah"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-43",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-40",
+          "target": "8IxZUSdVeR-JP-kl44mM-41"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-40",
+          "type": "node",
+          "parent": "1",
+          "label": "output :\n[nama mahsiswa], [nim mahasiswa]",
+          "html": "output :<br><div>[nama mahsiswa], [nim mahasiswa]</div>"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-46",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-41",
+          "target": "8IxZUSdVeR-JP-kl44mM-45"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-41",
+          "type": "node",
+          "parent": "1",
+          "label": "output :\nnilai tugas : [input]\nnilai uts : [input]\nnilai uas : [input]",
+          "html": "output :<br>nilai tugas : [input]<div>nilai uts : [input]</div><div>nilai uas : [input]</div>"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-47",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-45",
+          "target": "8IxZUSdVeR-JP-kl44mM-40",
+          "label": "tidak"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-48",
+          "type": "edge",
+          "parent": "1",
+          "source": "8IxZUSdVeR-JP-kl44mM-45",
+          "target": "I_BxtC6yQaIaMehqaEl2-57",
+          "label": "valid"
+        },
+        {
+          "id": "8IxZUSdVeR-JP-kl44mM-45",
+          "type": "node",
+          "parent": "1",
+          "label": "input valid?"
+        }
+      ]
+    }
+  ]
+}
