@@ -4,6 +4,7 @@
     "password": "Ary001",
     "nama": "Ary Budi",
     "nidn": "IFD001",
+    "fakultas": "FSKOM",
     "listMatkulDiampu": ["IF101", "IF103"]
   },
   {
@@ -11,6 +12,7 @@
     "password": "Simon002",
     "nama": "Simon Barus",
     "nidn": "IFD002",
+    "fakultas": "FSKOM",
     "listMatkulDiampu": ["IF102", "IF104"]
   }
 ]

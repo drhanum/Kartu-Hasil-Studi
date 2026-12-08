@@ -1,0 +1,50 @@
+src/
+├── app/
+│   └── Main.java                       // rakit objek & DI
+│
+├── core/
+│   ├── Session.java                    // user yang sedang login
+│   ├── Role.java                       // enum: DOSEN, MAHASISWA, KAPRODI, DEKAN, BPAP
+│   ├── Action.java                     // enum aksi (INPUT_NILAI, VIEW_KHS, dst)
+│   ├── AccessPolicy.java               // matriks role → aksi yang diizinkan
+│   └── ForbiddenException.java
+│
+├── controller/
+│   ├── FrontController.java            // pintu masuk: routing + cek hak akses
+│   ├── AuthController.java             // login/logout
+│   ├── NilaiController.java            // input, edit, lihat nilai (dosen)
+│   ├── KhsController.java              // lihat, download, cetak KHS
+│   └── PublishController.java          // publish KHS (BPAP)
+│
+├── model/
+│   ├── User.java                       // id, nama, password, role
+│   ├── Mahasiswa.java                  // nim, nama, prodi, fakultas, dosenPA
+│   ├── Dosen.java                      // nidn, nama, prodi
+│   ├── MataKuliah.java                 // kode, nama, sks
+│   ├── KelasMatkul.java                // matkul + semester + dosen pengampu
+│   ├── Nilai.java                      // nim, kelas, angka, huruf, bobot
+│   ├── Khs.java                        // nim, semester, daftar nilai, IPS, IPK
+│   ├── Prodi.java
+│   └── Fakultas.java
+│
+├── repository/
+│   ├── UserRepository.java            (+ Impl)
+│   ├── MahasiswaRepository.java       (+ Impl)
+│   ├── DosenRepository.java           (+ Impl)
+│   ├── KelasRepository.java           (+ Impl)
+│   ├── NilaiRepository.java           (+ Impl)
+│   └── KhsPublishRepository.java      (+ Impl)   // status publish per semester
+│
+├── service/
+│   ├── AuthService.java
+│   ├── NilaiService.java               // validasi dosen pengampu, hitung huruf/bobot
+│   ├── KhsService.java                 // susun KHS, hitung IPS/IPK, filter per role
+│   ├── PublishService.java             // publish / unpublish
+│   └── ExportService.java              // generate PDF / CSV
+│
+└── view/
+    ├── LoginView.java
+    ├── MenuView.java                   // menu berbeda per role
+    ├── NilaiView.java
+    ├── KhsView.java                    // tampil KHS
+    └── PrintView.java                  // format cetak / download

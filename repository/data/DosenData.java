@@ -18,7 +18,8 @@ public final class DosenData {
                     JsonData.string(data, "password"),
                     JsonData.string(data, "nama"),
                     JsonData.string(data, "nidn"),
-                    JsonData.stringList(data, "listMatkulDiampu")
+                    JsonData.stringList(data, "listMatkulDiampu"),
+                    JsonData.string(data, "fakultas")
             ));
         }
         return result;

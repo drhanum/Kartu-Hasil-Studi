@@ -61,4 +61,12 @@ public class Krs {
     public double getBobot() { return bobot; }
     public String getGrade() { return grade; }
     public boolean isSudahDinilai() { return sudahDinilai; }
+
+    public Krs copy() {
+        Krs copy = new Krs(nim, tahunAjaran, semester, kodeMatkul, namaMatkul, sks, nidnDosen);
+        if (sudahDinilai) {
+            copy.isiNilai(nilaiTugas, nilaiUts, nilaiUas);
+        }
+        return copy;
+    }
 }

@@ -15,10 +15,14 @@ Program CLI untuk mengelola nilai dan KHS. Program menerapkan OOP dan MVC; data 
 khs/
 ├── Main.java
 ├── controller/
+│   ├── BpapController.java
+│   ├── DekanController.java
 │   ├── DosenController.java
 │   ├── MahasiswaController.java
 │   └── MainController.java
 ├── model/
+│   ├── Bpap.java
+│   ├── Dekan.java
 │   ├── Dosen.java
 │   ├── Krs.java
 │   ├── Mahasiswa.java
@@ -27,13 +31,22 @@ khs/
 │   ├── KhsRepository.java
 │   └── data/
 │       ├── JsonData.java
+│       ├── BpapData.java
+│       ├── DekanData.java
 │       ├── DosenData.java
 │       ├── KrsData.java
 │       ├── MahasiswaData.java
 │       ├── dosen.json
-│       ├── krs.json
+│       ├── bpap.json
+│       ├── dekan.json
+│       ├── krs-internal.json
+│       ├── krs-published.json
 │       └── mahasiswa.json
+├── service/
+│   └── AuthService.java
 └── view/
+    ├── BpapView.java
+    ├── DekanView.java
     ├── DosenView.java
     ├── LoginView.java
     ├── MahasiswaView.java
@@ -42,10 +55,11 @@ khs/
 
 ## Tanggung Jawab
 
-- **Model** (`model/`): entitas pengguna, dosen, mahasiswa, dan KRS beserta perhitungan nilai.
-- **View** (`view/`): menampilkan menu dan hasil serta membaca input CLI.
-- **Controller** (`controller/`): mengatur alur login, menu, input nilai, dan permintaan KHS.
-- **Repository** (`repository/`): menyediakan operasi pengambilan dan pembaruan data. Data mahasiswa, dosen, dan KRS berada di file JSON pada `repository/data/`.
+- **Model** (`model/`): entitas pengguna, dosen, mahasiswa, BPAP, Dekan, dan KRS beserta perhitungan nilai.
+- **View** (`view/`): menampilkan menu dosen, mahasiswa, BPAP, Dekan, login, dan hasil serta membaca input CLI.
+- **Controller** (`controller/`): mengatur alur login, menu, input nilai, publikasi nilai, permintaan KHS, dan akses scorecard Dekan.
+- **Repository** (`repository/`): menyediakan operasi pengambilan dan pembaruan data. Nilai internal dosen disimpan dalam `krs-internal.json`; salinan yang telah diterbitkan BPAP disimpan terpisah dalam `krs-published.json`.
+- **Service** (`service/`): menangani autentikasi pengguna.
 - **Main**: merangkai dependensi dan memulai controller.
 
 ## Menjalankan Program
@@ -59,7 +73,10 @@ java -cp out Main
 
 ## Alur Program
 
-Menu utama menyediakan login dan keluar. Setelah login, dosen dapat melihat atau menginput nilai untuk mata kuliah yang diampu; mahasiswa dapat meminta KHS berdasarkan periode. Logout akan mengembalikan pengguna ke menu utama. Pada pilihan mata kuliah, mahasiswa, atau periode, input `x` kembali satu tingkat.
+Menu utama menyediakan login dan keluar. Dosen dapat melihat atau menginput nilai untuk mata kuliah yang diampu; saat memilih mahasiswa, opsi `0` mengaktifkan mode antrean untuk memasukkan nilai semua mahasiswa secara berurutan. Perubahan nilai hanya masuk ke data internal. BPAP memilih mata kuliah dan menerbitkan atau menerbitkan ulang tabel nilainya; mahasiswa hanya melihat nilai dari publikasi terakhir. Dekan dapat menelusuri mahasiswa di fakultasnya melalui pilihan fakultas, prodi, lalu mahasiswa, dan melihat scorecard dari data internal termasuk nilai yang belum dipublikasikan. Mahasiswa, dosen, dan Dekan saat ini berada di fakultas FSKOM. Logout mengembalikan pengguna ke menu utama. Pada pilihan mata kuliah, mahasiswa, prodi, atau fakultas, input `x` kembali satu tingkat atau keluar.
+
+Akun BPAP awal: username `bpap001`, password `bpap123` (dapat diubah pada `repository/data/bpap.json`).
+Akun Dekan awal: username `dekan001`, password `dekan123` (dapat diubah pada `repository/data/dekan.json`).
 
 ## Aturan Penilaian
 

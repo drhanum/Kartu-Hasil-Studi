@@ -11,9 +11,17 @@ public final class KrsData {
     private KrsData() {
     }
 
-    public static List<Krs> create() {
+    public static List<Krs> createInternal() {
+        return read("krs-internal.json");
+    }
+
+    public static List<Krs> createPublished() {
+        return read("krs-published.json");
+    }
+
+    private static List<Krs> read(String fileName) {
         List<Krs> result = new ArrayList<>();
-        for (Map<String, Object> data : JsonData.readObjectArray("krs.json")) {
+        for (Map<String, Object> data : JsonData.readObjectArray(fileName)) {
             Krs krs = new Krs(
                     JsonData.string(data, "nim"),
                     JsonData.string(data, "tahunAjaran"),
@@ -35,7 +43,15 @@ public final class KrsData {
         return result;
     }
 
-    public static void save(List<Krs> daftarKrs) {
+    public static void saveInternal(List<Krs> daftarKrs) {
+        save("krs-internal.json", daftarKrs);
+    }
+
+    public static void savePublished(List<Krs> daftarKrs) {
+        save("krs-published.json", daftarKrs);
+    }
+
+    private static void save(String fileName, List<Krs> daftarKrs) {
         List<Map<String, Object>> objects = new ArrayList<>();
         for (Krs krs : daftarKrs) {
             Map<String, Object> data = new LinkedHashMap<>();
@@ -52,6 +68,6 @@ public final class KrsData {
             data.put("sudahDinilai", krs.isSudahDinilai());
             objects.add(data);
         }
-        JsonData.writeObjectArray("krs.json", objects);
+        JsonData.writeObjectArray(fileName, objects);
     }
 }

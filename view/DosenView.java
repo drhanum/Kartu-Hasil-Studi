@@ -33,9 +33,10 @@ public class DosenView {
         System.out.println("Logout berhasil.");
     }
 
-    public void showCourseGrades(String kodeMatkul, String namaMatkul, List<Krs> daftar,
+    public void showCourseGrades(String kodeMatkul, String namaMatkul, boolean published, List<Krs> daftar,
                                  Function<String, String> names) {
         System.out.println("\n[" + kodeMatkul + "] " + namaMatkul);
+        System.out.println("Status publikasi: " + (published ? "Published" : "Unpublished"));
         System.out.printf("%-20s %-9s %7s %7s %7s %7s %-5s%n",
                 "Nama", "NIM", "Tugas", "UTS", "UAS", "Total", "Grade");
         for (Krs krs : daftar) {
@@ -51,10 +52,11 @@ public class DosenView {
         }
     }
 
-    public void showCourseOptions(List<String> courses) {
+    public void showCourseOptions(List<String> courses, List<Boolean> published) {
         System.out.println("\nPilih mata kuliah:");
         for (int i = 0; i < courses.size(); i++) {
-            System.out.println((i + 1) + ". " + courses.get(i));
+            System.out.println((i + 1) + ". " + courses.get(i) + " - "
+                    + (published.get(i) ? "Published" : "Unpublished"));
         }
         System.out.println("x. Keluar");
         System.out.print("Pilih: ");
@@ -65,8 +67,17 @@ public class DosenView {
         for (int i = 0; i < students.size(); i++) {
             System.out.println((i + 1) + ". " + students.get(i));
         }
+        System.out.println("0. Mode antrean (input nilai semua mahasiswa)");
         System.out.println("x. Keluar");
         System.out.print("Pilih: ");
+    }
+
+    public void showQueueModeStarted(int studentCount) {
+        System.out.println("\nMode antrean dimulai untuk " + studentCount + " mahasiswa.");
+    }
+
+    public void showQueueModeCompleted() {
+        System.out.println("Mode antrean selesai.");
     }
 
     public void showStudentAndCourse(String nama, Krs krs) {

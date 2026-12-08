@@ -3,24 +3,31 @@ package controller;
 import model.Dosen;
 import model.Mahasiswa;
 import model.Pengguna;
-import repository.KhsRepository;
+import model.Bpap;
+import model.Dekan;
+import service.AuthService;
 import view.LoginView;
 import view.MainView;
 
 public class MainController {
-    private final KhsRepository repository;
+    private final AuthService authService;
     private final MainView mainView;
     private final LoginView loginView;
     private final DosenController dosenController;
     private final MahasiswaController mahasiswaController;
+    private final BpapController bpapController;
+    private final DekanController dekanController;
 
-    public MainController(KhsRepository repository, MainView mainView, LoginView loginView,
-                          DosenController dosenController, MahasiswaController mahasiswaController) {
-        this.repository = repository;
+    public MainController(AuthService authService, MainView mainView, LoginView loginView,
+                          DosenController dosenController, MahasiswaController mahasiswaController,
+                          BpapController bpapController, DekanController dekanController) {
+        this.authService = authService;
         this.mainView = mainView;
         this.loginView = loginView;
         this.dosenController = dosenController;
         this.mahasiswaController = mahasiswaController;
+        this.bpapController = bpapController;
+        this.dekanController = dekanController;
     }
 
     public void run() {
@@ -41,6 +48,10 @@ public class MainController {
                 dosenController.run(dosen);
             } else if (pengguna instanceof Mahasiswa mahasiswa) {
                 mahasiswaController.run(mahasiswa);
+            } else if (pengguna instanceof Bpap bpap) {
+                bpapController.run(bpap);
+            } else if (pengguna instanceof Dekan dekan) {
+                dekanController.run(dekan);
             }
         }
     }
@@ -49,7 +60,7 @@ public class MainController {
         while (true) {
             String username = loginView.readUsername();
             String password = loginView.readPassword();
-            Pengguna pengguna = repository.login(username, password);
+            Pengguna pengguna = authService.authenticate(username, password);
             if (pengguna != null) return pengguna;
             loginView.showInvalidCredentials();
         }

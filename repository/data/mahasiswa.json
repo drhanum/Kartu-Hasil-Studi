@@ -4,20 +4,23 @@
     "password": "Naomi001",
     "nama": "Naomi",
     "nim": "20255520001",
-    "prodi": "Informatika"
+    "prodi": "Informatika",
+    "fakultas": "FSKOM"
   },
   {
     "username": "20255520002",
     "password": "Theo001",
     "nama": "Theophilus",
     "nim": "20255520002",
-    "prodi": "Informatika"
+    "prodi": "Informatika",
+    "fakultas": "FSKOM"
   },
   {
     "username": "20255520003",
     "password": "Christian001",
     "nama": "Christian",
     "nim": "20255520003",
-    "prodi": "Informatika"
+    "prodi": "Informatika",
+    "fakultas": "FSKOM"
   }
 ]

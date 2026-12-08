@@ -18,7 +18,8 @@ public final class MahasiswaData {
                     JsonData.string(data, "password"),
                     JsonData.string(data, "nama"),
                     JsonData.string(data, "nim"),
-                    JsonData.string(data, "prodi")
+                    JsonData.string(data, "prodi"),
+                    JsonData.string(data, "fakultas")
             ));
         }
         return result;

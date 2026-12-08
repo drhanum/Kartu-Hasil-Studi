@@ -1,0 +1,16 @@
+[
+  {"nim":"20255520001","tahunAjaran":"2025/2026","semester":"ganjil","kodeMatkul":"IF101","namaMatkul":"Algoritma dan Pemrograman","sks":3,"nidnDosen":"IFD001","nilaiTugas":0,"nilaiUts":0,"nilaiUas":0,"sudahDinilai":false},
+  {"nim":"20255520001","tahunAjaran":"2025/2026","semester":"ganjil","kodeMatkul":"IF102","namaMatkul":"Pemrograman Berorientasi Objek","sks":3,"nidnDosen":"IFD002","nilaiTugas":0,"nilaiUts":0,"nilaiUas":0,"sudahDinilai":false},
+  {"nim":"20255520001","tahunAjaran":"2025/2026","semester":"genap","kodeMatkul":"IF103","namaMatkul":"Basis Data","sks":3,"nidnDosen":"IFD001","nilaiTugas":0,"nilaiUts":0,"nilaiUas":0,"sudahDinilai":false},
+  {"nim":"20255520001","tahunAjaran":"2025/2026","semester":"genap","kodeMatkul":"IF104","namaMatkul":"Struktur Data","sks":4,"nidnDosen":"IFD002","nilaiTugas":0,"nilaiUts":0,"nilaiUas":0,"sudahDinilai":false},
+  {"nim":"20255520001","tahunAjaran":"2026/2027","semester":"ganjil","kodeMatkul":"IF103","namaMatkul":"Basis Data","sks":3,"nidnDosen":"IFD001","nilaiTugas":0,"nilaiUts":0,"nilaiUas":0,"sudahDinilai":false},
+  {"nim":"20255520002","tahunAjaran":"2025/2026","semester":"ganjil","kodeMatkul":"IF101","namaMatkul":"Algoritma dan Pemrograman","sks":3,"nidnDosen":"IFD001","nilaiTugas":0,"nilaiUts":0,"nilaiUas":0,"sudahDinilai":false},
+  {"nim":"20255520002","tahunAjaran":"2025/2026","semester":"ganjil","kodeMatkul":"IF102","namaMatkul":"Pemrograman Berorientasi Objek","sks":3,"nidnDosen":"IFD002","nilaiTugas":0,"nilaiUts":0,"nilaiUas":0,"sudahDinilai":false},
+  {"nim":"20255520002","tahunAjaran":"2025/2026","semester":"genap","kodeMatkul":"IF103","namaMatkul":"Basis Data","sks":3,"nidnDosen":"IFD001","nilaiTugas":0,"nilaiUts":0,"nilaiUas":0,"sudahDinilai":false},
+  {"nim":"20255520002","tahunAjaran":"2025/2026","semester":"genap","kodeMatkul":"IF104","namaMatkul":"Struktur Data","sks":4,"nidnDosen":"IFD002","nilaiTugas":0,"nilaiUts":0,"nilaiUas":0,"sudahDinilai":false},
+  {"nim":"20255520002","tahunAjaran":"2026/2027","semester":"ganjil","kodeMatkul":"IF102","namaMatkul":"Pemrograman Berorientasi Objek","sks":3,"nidnDosen":"IFD002","nilaiTugas":0,"nilaiUts":0,"nilaiUas":0,"sudahDinilai":false},
+  {"nim":"20255520003","tahunAjaran":"2025/2026","semester":"ganjil","kodeMatkul":"IF101","namaMatkul":"Algoritma dan Pemrograman","sks":3,"nidnDosen":"IFD001","nilaiTugas":0,"nilaiUts":0,"nilaiUas":0,"sudahDinilai":false},
+  {"nim":"20255520003","tahunAjaran":"2025/2026","semester":"ganjil","kodeMatkul":"IF102","namaMatkul":"Pemrograman Berorientasi Objek","sks":3,"nidnDosen":"IFD002","nilaiTugas":0,"nilaiUts":0,"nilaiUas":0,"sudahDinilai":false},
+  {"nim":"20255520003","tahunAjaran":"2025/2026","semester":"genap","kodeMatkul":"IF103","namaMatkul":"Basis Data","sks":3,"nidnDosen":"IFD001","nilaiTugas":0,"nilaiUts":0,"nilaiUas":0,"sudahDinilai":false},
+  {"nim":"20255520003","tahunAjaran":"2025/2026","semester":"genap","kodeMatkul":"IF104","namaMatkul":"Struktur Data","sks":4,"nidnDosen":"IFD002","nilaiTugas":0,"nilaiUts":0,"nilaiUas":0,"sudahDinilai":false}
+]

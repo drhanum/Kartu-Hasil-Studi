@@ -36,6 +36,7 @@ public class DosenController {
         List<String> courses = dosen.getListMatkulDiampu();
         for (String kodeMatkul : courses) {
             view.showCourseGrades(kodeMatkul, repository.getNamaMatkul(kodeMatkul),
+                    repository.isMatkulPublished(kodeMatkul),
                     repository.getKrsByMatkul(kodeMatkul), repository::getNamaMahasiswa);
         }
     }
@@ -44,8 +45,12 @@ public class DosenController {
         List<String> courses = dosen.getListMatkulDiampu();
         while (true) {
             List<String> courseNames = new ArrayList<>();
-            for (String kode : courses) courseNames.add(repository.getNamaMatkul(kode));
-            view.showCourseOptions(courseNames);
+            List<Boolean> published = new ArrayList<>();
+            for (String kode : courses) {
+                courseNames.add(repository.getNamaMatkul(kode));
+                published.add(repository.isMatkulPublished(kode));
+            }
+            view.showCourseOptions(courseNames, published);
             String input = view.readChoice();
             if (input.equalsIgnoreCase("x")) return;
 
@@ -66,6 +71,10 @@ public class DosenController {
                 view.showStudentOptions(repository.getNamaMatkul(kodeMatkul), studentNames);
                 input = view.readChoice();
                 if (input.equalsIgnoreCase("x")) break;
+                if (input.equals("0")) {
+                    inputGradesForQueue(participants);
+                    continue;
+                }
 
                 int studentIndex = parseIndex(input, participants.size());
                 if (studentIndex < 0) {
@@ -82,6 +91,19 @@ public class DosenController {
                 view.showSavedMessage();
             }
         }
+    }
+
+    private void inputGradesForQueue(List<Krs> participants) {
+        view.showQueueModeStarted(participants.size());
+        for (Krs krs : participants) {
+            view.showStudentAndCourse(repository.getNamaMahasiswa(krs.getNim()), krs);
+            double tugas = view.readScore("1. Tugas");
+            double uts = view.readScore("2. UTS  ");
+            double uas = view.readScore("3. UAS  ");
+            repository.updateNilai(krs, tugas, uts, uas);
+            view.showSavedMessage();
+        }
+        view.showQueueModeCompleted();
     }
 
     private int parseIndex(String input, int size) {
