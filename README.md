@@ -7,7 +7,7 @@
 | 3 | Class Mahasiswa | Naomi |
 | 4 | Class Main & Pengelola Data | Hanum |
 
-Program CLI untuk mengelola nilai dan KHS. Program menerapkan OOP dan MVC; data disimpan di memori sebagai data dummy dan akan hilang saat program ditutup.
+Program CLI untuk mengelola nilai dan KHS. Program menerapkan OOP dan MVC; data dibaca dari dan disimpan ke file JSON pada `repository/data/`.
 
 ## Struktur Project
 
@@ -26,9 +26,13 @@ khs/
 ├── repository/
 │   ├── KhsRepository.java
 │   └── data/
-│       ├── DosenDummyData.java
-│       ├── KrsDummyData.java
-│       └── MahasiswaDummyData.java
+│       ├── JsonData.java
+│       ├── DosenData.java
+│       ├── KrsData.java
+│       ├── MahasiswaData.java
+│       ├── dosen.json
+│       ├── krs.json
+│       └── mahasiswa.json
 └── view/
     ├── DosenView.java
     ├── LoginView.java
@@ -41,7 +45,7 @@ khs/
 - **Model** (`model/`): entitas pengguna, dosen, mahasiswa, dan KRS beserta perhitungan nilai.
 - **View** (`view/`): menampilkan menu dan hasil serta membaca input CLI.
 - **Controller** (`controller/`): mengatur alur login, menu, input nilai, dan permintaan KHS.
-- **Repository** (`repository/`): menyediakan operasi pengambilan dan pembaruan data. Data dummy untuk mahasiswa, dosen, dan KRS berada di file terpisah pada `repository/data/`.
+- **Repository** (`repository/`): menyediakan operasi pengambilan dan pembaruan data. Data mahasiswa, dosen, dan KRS berada di file JSON pada `repository/data/`.
 - **Main**: merangkai dependensi dan memulai controller.
 
 ## Menjalankan Program

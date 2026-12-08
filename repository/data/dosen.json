@@ -1,0 +1,16 @@
+[
+  {
+    "username": "IFD001",
+    "password": "Ary001",
+    "nama": "Ary Budi",
+    "nidn": "IFD001",
+    "listMatkulDiampu": ["IF101", "IF103"]
+  },
+  {
+    "username": "IFD002",
+    "password": "Simon002",
+    "nama": "Simon Barus",
+    "nidn": "IFD002",
+    "listMatkulDiampu": ["IF102", "IF104"]
+  }
+]

@@ -4,17 +4,17 @@ import model.Dosen;
 import model.Krs;
 import model.Mahasiswa;
 import model.Pengguna;
-import repository.data.DosenDummyData;
-import repository.data.KrsDummyData;
-import repository.data.MahasiswaDummyData;
+import repository.data.DosenData;
+import repository.data.KrsData;
+import repository.data.MahasiswaData;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class KhsRepository {
-    private final List<Mahasiswa> daftarMahasiswa = new ArrayList<>(MahasiswaDummyData.create());
-    private final List<Dosen> daftarDosen = new ArrayList<>(DosenDummyData.create());
-    private final List<Krs> daftarKrs = new ArrayList<>(KrsDummyData.create());
+    private final List<Mahasiswa> daftarMahasiswa = new ArrayList<>(MahasiswaData.create());
+    private final List<Dosen> daftarDosen = new ArrayList<>(DosenData.create());
+    private final List<Krs> daftarKrs = new ArrayList<>(KrsData.create());
 
     public Pengguna login(String username, String password) {
         for (Mahasiswa mahasiswa : daftarMahasiswa) {
@@ -66,5 +66,6 @@ public class KhsRepository {
 
     public void updateNilai(Krs krs, double tugas, double uts, double uas) {
         krs.isiNilai(tugas, uts, uas);
+        KrsData.save(daftarKrs);
     }
 }
