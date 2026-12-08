@@ -7,73 +7,55 @@
 | 3 | Class Mahasiswa | Naomi |
 | 4 | Class Main & Pengelola Data | Hanum |
 
-Program berbasis CLI untuk mengelola nilai dan KHS dengan konsep OOP: **inheritance**, **encapsulation**, dan **polymorphism (method overriding)**. Data disimpan sebagai database dummy di memori, sehingga data hilang saat program ditutup.
+Program CLI untuk mengelola nilai dan KHS. Program menerapkan OOP dan MVC; data disimpan di memori sebagai data dummy dan akan hilang saat program ditutup.
 
 ## Struktur Project
 
-```
+```text
 khs/
-├── Main.java            # Entry point & router
-├── Pengguna.java        # Superclass
-├── Dosen.java           # Subclass Pengguna
-├── Mahasiswa.java       # Subclass Pengguna
-├── PengelolaData.java   # Data center / database dummy (PD)
-└── README.md
+├── Main.java
+├── controller/
+│   ├── DosenController.java
+│   ├── MahasiswaController.java
+│   └── MainController.java
+├── model/
+│   ├── Dosen.java
+│   ├── Krs.java
+│   ├── Mahasiswa.java
+│   └── Pengguna.java
+├── repository/
+│   ├── KhsRepository.java
+│   └── data/
+│       ├── DosenDummyData.java
+│       ├── KrsDummyData.java
+│       └── MahasiswaDummyData.java
+└── view/
+    ├── DosenView.java
+    ├── LoginView.java
+    ├── MahasiswaView.java
+    └── MainView.java
 ```
 
-## Hierarki Kelas
+## Tanggung Jawab
 
+- **Model** (`model/`): entitas pengguna, dosen, mahasiswa, dan KRS beserta perhitungan nilai.
+- **View** (`view/`): menampilkan menu dan hasil serta membaca input CLI.
+- **Controller** (`controller/`): mengatur alur login, menu, input nilai, dan permintaan KHS.
+- **Repository** (`repository/`): menyediakan operasi pengambilan dan pembaruan data. Data dummy untuk mahasiswa, dosen, dan KRS berada di file terpisah pada `repository/data/`.
+- **Main**: merangkai dependensi dan memulai controller.
+
+## Menjalankan Program
+
+Gunakan JDK 17 atau lebih baru dari direktori project:
+
+```sh
+javac -d out Main.java
+java -cp out Main
 ```
-Pengguna  (username, password, nama, tampilkanNilai())
- ├── Dosen      (+ nidn, listMatkulDiampu)   → override tampilkanNilai()
- └── Mahasiswa  (+ nim, prodi)               → override tampilkanNilai()
-
-PengelolaData  (koleksi Mahasiswa, Dosen, Krs)
- └── Krs  (nested static class)
-
-Main  (hanya router)
-```
-
-## Tanggung Jawab Tiap Kelas
-
-| Kelas | Tanggung jawab |
-|---|---|
-| **Pengguna** | Atribut dasar (`username`, `password`, `nama`) dengan getter/setter. Menyediakan `tampilkanNilai(pd)` default yang di-override subclass. |
-| **PengelolaData** | Menyimpan data dummy, validasi login, pengambilan data, dan update nilai. Berisi nested class `Krs`. Menyediakan satu `Scanner` bersama (`getScanner()`). |
-| **Dosen** | Seluruh logika menu dosen: View Nilai, Input Nilai, Logout. |
-| **Mahasiswa** | Seluruh logika request dan cetak KHS, serta Logout. |
-| **Main** | Menu utama (Login / Exit), validasi login, dan routing ke menu Dosen atau Mahasiswa. |
-
-## Aturan Desain (Rules)
-
-1. **Enkapsulasi**: semua atribut `private`, diakses lewat getter/setter.
-2. **Main hanya router**: tidak ada logika menu dosen atau mahasiswa di `Main`.
-3. **Logika menu ada di kelasnya sendiri**:
-   - `Dosen.tampilkanMenuDosen(PengelolaData pd)`
-   - `Mahasiswa.tampilkanMenuMahasiswa(PengelolaData pd)`
-4. **Data hanya lewat PengelolaData (PD)**: Dosen dan Mahasiswa tidak menyimpan data nilai sendiri.
-5. **Nilai hanya bisa diubah lewat `PengelolaData.updateNilai()`**. Method penghitung di dalam `Krs` bersifat `private`, jadi kelas lain tidak bisa mengubah nilai secara langsung.
-6. **Override**: `tampilkanNilai(PengelolaData pd)` di-override oleh `Dosen` (View Nilai) dan `Mahasiswa` (Cetak KHS), karena keduanya sama-sama menampilkan nilai dengan bentuk berbeda.
-7. **Input `x`** pada menu pilihan berarti keluar / kembali satu tingkat.
 
 ## Alur Program
 
-```
-Main Menu ── 1. Login ──► validasi di PD
-   │                        ├─ salah  → pesan salah, kembali ke prompt Login
-   │                        └─ benar  → Dosen / Mahasiswa
-   └── 2. Exit Program
-
-Menu Dosen                          Menu Mahasiswa
- 1. View Nilai  → tabel nilai,       1. Req KHS → pilih periode (x = keluar)
-                  kembali ke menu                 → cetak KHS (nama, NIM, matkul,
- 2. Input Nilai → pilih matkul (x)                  SKS, nilai mutu, bobot, grade,
-                  → pilih mahasiswa (x)             jumlah SKS, IPS)
-                  → input tugas/UTS/UAS            → kembali ke pilih periode
-                  → kembali ke pilih mahasiswa   2. Logout
- 3. Logout
-Logout → kembali ke Main Menu
-```
+Menu utama menyediakan login dan keluar. Setelah login, dosen dapat melihat atau menginput nilai untuk mata kuliah yang diampu; mahasiswa dapat meminta KHS berdasarkan periode. Logout akan mengembalikan pengguna ke menu utama. Pada pilihan mata kuliah, mahasiswa, atau periode, input `x` kembali satu tingkat.
 
 ## Aturan Penilaian
 
@@ -82,14 +64,14 @@ Logout → kembali ke Main Menu
 | Total Nilai | Grade | Nilai Mutu |
 |---|---|---|
 | 85–100 | A | 4.0 |
-| 80–84 | AB | 3.5 |
+| 80–84 | A- | 3.5 |
 | 70–79 | B | 3.0 |
-| 65–69 | BC | 2.5 |
+| 65–69 | B- | 2.5 |
 | 55–64 | C | 2.0 |
 | 40–54 | D | 1.0 |
 | 0–39 | E | 0.0 |
 
 - **Bobot** = SKS × Nilai Mutu
-- **IPS** = Σ Bobot / Σ SKS (hanya dari mata kuliah yang sudah dinilai)
+- **IPS** = Σ Bobot / Σ SKS, dihitung dari mata kuliah yang sudah dinilai
 - **Jumlah SKS** = total SKS semua mata kuliah pada periode tersebut
 - Input nilai harus berupa angka 0–100.

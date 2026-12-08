@@ -1,3 +1,5 @@
+package model;
+
 public class Pengguna {
     private String username;
     private String password;
@@ -17,9 +19,4 @@ public class Pengguna {
 
     public String getNama() { return nama; }
     public void setNama(String nama) { this.nama = nama; }
-
-    // override
-    public void tampilkanNilai(PengelolaData pd) {
-        System.out.println("Tidak ada nilai yang dapat ditampilkan.");
-    }
 }
