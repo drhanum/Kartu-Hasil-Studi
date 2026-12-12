@@ -113,6 +113,10 @@ public class ConsoleView {
         }
     }
 
+    public void tampilProfil(User user) {
+        System.out.println(user.deskripsiProfil());
+    }
+
     public int menuDosen() {
         return pilihMenu("Menu Dosen",
                 "Lihat KHS mahasiswa bimbingan",
@@ -130,12 +134,16 @@ public class ConsoleView {
         return pilihMenu("Menu KHS", "Download");
     }
 
+    public int menuKhsUtama(Role role) {
+        return pilihMenu("Menu " + namaPeran(role), "Lihat KHS");
+    }
+
     public int menuBpap() {
         return pilihMenu("Menu BPAP", "Publish nilai");
     }
 
     public void tampilMahasiswa(Mahasiswa mahasiswa) {
-        System.out.printf("%s | NIM: %s%n", mahasiswa.nama(), mahasiswa.nim());
+        System.out.println(mahasiswa.deskripsiProfil());
     }
 
     public void tampilNilai(Nilai nilai) {

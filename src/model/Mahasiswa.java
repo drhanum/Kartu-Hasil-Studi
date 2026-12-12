@@ -64,4 +64,9 @@ public class Mahasiswa extends User {
     public String nidnDosenPA() {
         return nidnDosenPA;
     }
+
+    @Override
+    public String deskripsiProfil() {
+        return "Mahasiswa: " + nama + " | NIM: " + nim + " | Prodi: " + prodiId;
+    }
 }

@@ -87,4 +87,9 @@ public class Dosen extends User {
     public String fakultasJabatan() {
         return fakultasJabatan;
     }
+
+    @Override
+    public String deskripsiProfil() {
+        return "Dosen: " + nama + " | NIDN: " + nidn + " | Prodi: " + prodiId;
+    }
 }

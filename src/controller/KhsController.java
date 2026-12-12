@@ -20,7 +20,6 @@ public class KhsController {
     private final KhsService khsService;
     private final ExportService exportService;
     private final ConsoleView view;
-    private final AuthController authController;
     private Khs khsAktif;
 
     public KhsController(
@@ -28,21 +27,18 @@ public class KhsController {
             Database database,
             KhsService khsService,
             ExportService exportService,
-            ConsoleView view,
-            AuthController authController) {
+            ConsoleView view) {
         this.session = session;
         this.database = database;
         this.khsService = khsService;
         this.exportService = exportService;
         this.view = view;
-        this.authController = authController;
     }
 
     public void view(Consumer<FrontController.Menu> dispatch) {
         while (session.isLoggedIn()) {
             khsAktif = pilihKhs();
             if (khsAktif == null) {
-                authController.kembaliKePilihanPeranAtauLogout();
                 return;
             }
 
@@ -92,7 +88,7 @@ public class KhsController {
                 while (true) {
                     Periode periode = pilihPeriode();
                     if (periode == null) {
-                        break;
+                        return null;
                     }
                     Mahasiswa mahasiswa = pilihMahasiswa(
                             khsService.mahasiswaFakultas(session, prodi.id()));

@@ -45,6 +45,10 @@ public class User {
         return tipeAkun;
     }
 
+    public String deskripsiProfil() {
+        return "Akun " + tipeAkun + " | ID: " + id;
+    }
+
     public enum TipeAkun {
         MAHASISWA,
         DOSEN,

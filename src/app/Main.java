@@ -7,6 +7,7 @@ import controller.NilaiController;
 import core.Role;
 import core.Session;
 import java.util.Scanner;
+import model.User;
 import repository.Database;
 import service.AuthService;
 import service.ExportService;
@@ -30,7 +31,7 @@ public class Main {
         NilaiController nilaiController = new NilaiController(
                 session, database, nilaiService, view);
         KhsController khsController = new KhsController(
-                session, database, khsService, exportService, view, authController);
+                session, database, khsService, exportService, view);
         FrontController frontController = new FrontController(
                 session, view, nilaiController, khsController);
 
@@ -38,10 +39,11 @@ public class Main {
         while (authController.login()) {
             while (session.isLoggedIn()) {
                 Role role = session.getActiveRole();
+                tampilkanProfil(role, session, database, view);
                 if (role == Role.DOSEN) {
                     int pilihan = view.menuDosen();
                     if (pilihan == 0) {
-                        authController.logout();
+                        authController.kembaliKePilihanPeranAtauLogout();
                     } else if (pilihan == 1) {
                         frontController.handle(FrontController.Menu.BUKA_KHS);
                     } else if (pilihan == 2) {
@@ -55,10 +57,33 @@ public class Main {
                         frontController.handle(FrontController.Menu.PUBLISH_NILAI);
                     }
                 } else {
-                    frontController.handle(FrontController.Menu.BUKA_KHS);
+                    int pilihan = view.menuKhsUtama(role);
+                    if (pilihan == 0) {
+                        authController.kembaliKePilihanPeranAtauLogout();
+                    } else if (pilihan == 1) {
+                        frontController.handle(FrontController.Menu.BUKA_KHS);
+                    }
                 }
             }
         }
         scanner.close();
+    }
+
+    private static void tampilkanProfil(
+            Role role, Session session, Database database, ConsoleView view) {
+        if (role == Role.BPAP) {
+            return;
+        }
+
+        User user = switch (role) {
+            case DOSEN, KAPRODI, DEKAN -> database.findDosenByNidn(session.getUserId())
+                    .orElseThrow(() ->
+                            new IllegalStateException("Data dosen tidak ditemukan."));
+            case MAHASISWA -> database.findMahasiswaByNim(session.getUserId())
+                    .orElseThrow(() ->
+                            new IllegalStateException("Data mahasiswa tidak ditemukan."));
+            case BPAP -> throw new IllegalStateException("Profil BPAP tidak ditampilkan.");
+        };
+        view.tampilProfil(user);
     }
 }
