@@ -73,7 +73,7 @@ public class NilaiService {
                     "Tidak dapat memublikasikan nilai: "
                             + belumDinilai + " peserta belum dinilai.");
         }
-        kelas.setPublished(true);
+        database.setKelasPublished(kelas, true);
     }
 
     private boolean nilaiValid(double nilai) {

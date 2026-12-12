@@ -1,2 +1,10 @@
 ﻿out/
 *.class
+
+data/
+*.csv
+*.txt
+!data/
+data/*
+!data/seed/
+!data/seed/*.csv

@@ -23,27 +23,37 @@ public class ExportService {
         Path file = folder.resolve("KHS_" + khs.mahasiswa().nim()
                 + "_" + tahunAjaran
                 + "_" + semester
-                + "_" + mode + ".txt");
+                + "_" + mode + ".csv");
 
         List<String> lines = new ArrayList<>();
-        lines.add("KARTU HASIL STUDI (KHS)");
-        lines.add(khs.mahasiswa().nim() + " | " + khs.mahasiswa().nama());
-        lines.add("Periode: " + khs.periode().tahunAjaran()
-                + " " + khs.periode().semester());
-        lines.add("------------------------------------------------------------");
-        lines.add("MATKUL|SKS|TUGAS|UTS|UAS|AKHIR|HURUF|BOBOT");
+        lines.add(csvRow(
+                "NIM", "Nama", "Tahun Ajaran", "Semester", "Mata Kuliah", "SKS",
+                "Tugas", "UTS", "UAS", "Akhir", "Huruf", "Bobot", "IPS"));
         for (KhsItem item : khs.items()) {
-            lines.add(String.format(Locale.ROOT, "%s|%d|%.2f|%.2f|%.2f|%.2f|%s|%.1f",
+            lines.add(csvRow(
+                    khs.mahasiswa().nim(),
+                    khs.mahasiswa().nama(),
+                    khs.periode().tahunAjaran(),
+                    khs.periode().semester().name(),
                     item.kelas().namaMatkul(),
-                    item.kelas().sks(),
-                    item.nilai().tugas(),
-                    item.nilai().uts(),
-                    item.nilai().uas(),
-                    item.nilai().nilaiAkhir(),
+                    Integer.toString(item.kelas().sks()),
+                    String.format(Locale.ROOT, "%.2f", item.nilai().tugas()),
+                    String.format(Locale.ROOT, "%.2f", item.nilai().uts()),
+                    String.format(Locale.ROOT, "%.2f", item.nilai().uas()),
+                    String.format(Locale.ROOT, "%.2f", item.nilai().nilaiAkhir()),
                     item.nilai().huruf(),
-                    item.nilai().bobot()));
+                    String.format(Locale.ROOT, "%.1f", item.nilai().bobot()),
+                    String.format(Locale.ROOT, "%.2f", khs.ips())));
         }
-        lines.add(String.format(Locale.ROOT, "IPS|%.2f", khs.ips()));
+        if (khs.items().isEmpty()) {
+            lines.add(csvRow(
+                    khs.mahasiswa().nim(),
+                    khs.mahasiswa().nama(),
+                    khs.periode().tahunAjaran(),
+                    khs.periode().semester().name(),
+                    "", "", "", "", "", "", "", "",
+                    String.format(Locale.ROOT, "%.2f", khs.ips())));
+        }
 
         try {
             Files.createDirectories(folder);
@@ -52,6 +62,19 @@ public class ExportService {
         } catch (IOException e) {
             throw new RuntimeException("Gagal menulis file KHS: " + e.getMessage(), e);
         }
+    }
+
+    private String csvRow(String... values) {
+        List<String> escapedValues = new ArrayList<>(values.length);
+        for (String value : values) {
+            if (value.contains(",") || value.contains("\"")
+                    || value.contains("\n") || value.contains("\r")) {
+                escapedValues.add("\"" + value.replace("\"", "\"\"") + "\"");
+            } else {
+                escapedValues.add(value);
+            }
+        }
+        return String.join(",", escapedValues);
     }
 
     private String formatTahunAjaran(String tahunAjaran) {

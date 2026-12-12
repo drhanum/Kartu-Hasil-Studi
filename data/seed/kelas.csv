@@ -1,0 +1,7 @@
+kode,namaMatkul,sks,periodeId,prodiId,nidnPengampu,published
+IF201,Pemrograman Berorientasi Objek,3,2024/2025-GANJIL,TI,D002,false
+SI201,Basis Data,3,2024/2025-GANJIL,SI,D004,false
+MA101,Kalkulus Dasar,2,2024/2025-GANJIL,MI,D005,false
+IF202,Struktur Data,3,2024/2025-GENAP,TI,D001,false
+SI201,Basis Data,3,2024/2025-GENAP,SI,D003,false
+MA101,Matematika Diskrit,2,2024/2025-GENAP,MI,D005,false
