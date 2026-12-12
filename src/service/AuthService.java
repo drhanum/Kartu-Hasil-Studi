@@ -4,21 +4,21 @@ import core.Role;
 import core.Session;
 import model.Dosen;
 import model.User;
-import repository.Database;
+import repository.AuthRepository;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 public class AuthService {
-    private final Database database;
+    private final AuthRepository repository;
 
-    public AuthService(Database database) {
-        this.database = database;
+    public AuthService(AuthRepository repository) {
+        this.repository = repository;
     }
 
     public User login(String username, String password) {
-        return database.findUserByUsername(username)
+        return repository.findUserByUsername(username)
                 .filter(user -> Objects.equals(user.password(), password))
                 .orElseThrow(() ->
                         new IllegalArgumentException("Username atau password salah"));
@@ -32,7 +32,7 @@ public class AuthService {
         return switch (user.tipeAkun()) {
             case MAHASISWA -> List.of(Role.MAHASISWA);
             case BPAP -> List.of(Role.BPAP);
-            case DOSEN -> peranDosen(database.findDosenByNidn(user.id())
+            case DOSEN -> peranDosen(repository.findDosenByNidn(user.id())
                     .orElseThrow(() ->
                             new IllegalArgumentException("Data dosen tidak ditemukan.")));
         };
@@ -46,7 +46,7 @@ public class AuthService {
         String prodiId = null;
         String fakultasId = null;
         if (role == Role.KAPRODI || role == Role.DEKAN) {
-            Dosen dosen = database.findDosenByNidn(user.id())
+            Dosen dosen = repository.findDosenByNidn(user.id())
                     .orElseThrow(() ->
                             new IllegalArgumentException("Data dosen tidak ditemukan."));
             prodiId = dosen.prodiJabatan();

@@ -6,7 +6,7 @@ import model.Khs;
 import model.Mahasiswa;
 import model.Periode;
 import model.Prodi;
-import repository.Database;
+import repository.PeriodeRepository;
 import service.ExportService;
 import service.KhsService;
 import view.ConsoleView;
@@ -16,7 +16,7 @@ import java.util.function.Consumer;
 
 public class KhsController {
     private final Session session;
-    private final Database database;
+    private final PeriodeRepository periodeRepository;
     private final KhsService khsService;
     private final ExportService exportService;
     private final ConsoleView view;
@@ -24,12 +24,12 @@ public class KhsController {
 
     public KhsController(
             Session session,
-            Database database,
+            PeriodeRepository periodeRepository,
             KhsService khsService,
             ExportService exportService,
             ConsoleView view) {
         this.session = session;
-        this.database = database;
+        this.periodeRepository = periodeRepository;
         this.khsService = khsService;
         this.exportService = exportService;
         this.view = view;
@@ -126,7 +126,7 @@ public class KhsController {
     private Periode pilihPeriode() {
         return view.pilih(
                 "Periode",
-                database.findAllPeriode(),
+                periodeRepository.findAllPeriode(),
                 item -> item.tahunAjaran() + " " + item.semester());
     }
 

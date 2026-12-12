@@ -18,7 +18,12 @@ import model.Periode;
 import model.Prodi;
 import model.User;
 
-public class Database {
+public class Database implements
+        NilaiRepository,
+        AuthRepository,
+        KhsRepository,
+        PeriodeRepository,
+        AcademicRepository {
     private static final Path DIREKTORI_DATA_DUMMY = Path.of("data", "seed");
 
     private final List<User> users = new ArrayList<>();

@@ -6,24 +6,24 @@ import model.Mahasiswa;
 import model.Nilai;
 import model.Periode;
 import model.Prodi;
-import repository.Database;
+import repository.AcademicRepository;
 import service.NilaiService;
 import view.ConsoleView;
 
 public class NilaiController {
     private final core.Session session;
-    private final Database database;
+    private final AcademicRepository academicRepository;
     private final NilaiService nilaiService;
     private final ConsoleView view;
     private Kelas kelasAktif;
 
     public NilaiController(
             core.Session session,
-            Database database,
+            AcademicRepository academicRepository,
             NilaiService nilaiService,
             ConsoleView view) {
         this.session = session;
-        this.database = database;
+        this.academicRepository = academicRepository;
         this.nilaiService = nilaiService;
         this.view = view;
     }
@@ -31,7 +31,7 @@ public class NilaiController {
     public void list(Consumer<FrontController.Menu> dispatch) {
         Periode periode = view.pilih(
                 "Periode",
-                database.findAllPeriode(),
+                academicRepository.findAllPeriode(),
                 item -> item.tahunAjaran() + " " + item.semester());
         if (periode == null) {
             return;
@@ -117,20 +117,20 @@ public class NilaiController {
 
     public void publish() {
         String fakultas = view.pilih(
-                "Fakultas", database.findAllFakultas(), item -> item);
+                "Fakultas", academicRepository.findAllFakultas(), item -> item);
         if (fakultas == null) {
             return;
         }
         Prodi prodi = view.pilih(
                 "Program studi",
-                database.findProdiByFakultas(fakultas),
+                academicRepository.findProdiByFakultas(fakultas),
                 Prodi::nama);
         if (prodi == null) {
             return;
         }
         Periode periode = view.pilih(
                 "Periode",
-                database.findAllPeriode(),
+                academicRepository.findAllPeriode(),
                 item -> item.tahunAjaran() + " " + item.semester());
         if (periode == null) {
             return;

@@ -9,32 +9,32 @@ import model.Mahasiswa;
 import model.Nilai;
 import model.Periode;
 import model.Prodi;
-import repository.Database;
+import repository.KhsRepository;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 public class KhsService {
-    private final Database database;
+    private final KhsRepository repository;
 
-    public KhsService(Database database) {
-        this.database = database;
+    public KhsService(KhsRepository repository) {
+        this.repository = repository;
     }
 
     public List<Mahasiswa> mahasiswaBimbingan(Session session) {
         requireRole(session, Role.DOSEN);
-        return database.findMahasiswaByNidnDosenPA(session.getUserId());
+        return repository.findMahasiswaByNidnDosenPA(session.getUserId());
     }
 
     public List<Mahasiswa> mahasiswaProdi(Session session) {
         requireRole(session, Role.KAPRODI);
-        return database.findMahasiswaByProdiId(session.getProdiId());
+        return repository.findMahasiswaByProdiId(session.getProdiId());
     }
 
     public List<Mahasiswa> mahasiswaFakultas(Session session, String prodiId) {
         requireRole(session, Role.DEKAN);
-        boolean prodiDalamFakultas = database.findProdiById(prodiId)
+        boolean prodiDalamFakultas = repository.findProdiById(prodiId)
                 .map(Prodi::fakultas)
                 .filter(fakultas -> Objects.equals(fakultas, session.getFakultasId()))
                 .isPresent();
@@ -42,7 +42,7 @@ public class KhsService {
             throw new IllegalArgumentException(
                     "Program studi berada di luar lingkup fakultas Anda.");
         }
-        return database.findMahasiswaByProdiId(prodiId);
+        return repository.findMahasiswaByProdiId(prodiId);
     }
 
     public List<Mahasiswa> mahasiswaYangBolehDilihat(Session session) {
@@ -50,7 +50,7 @@ public class KhsService {
             throw new IllegalArgumentException("Peran aktif tidak tersedia.");
         }
         return switch (session.getActiveRole()) {
-            case MAHASISWA -> database.findMahasiswaByNim(session.getUserId())
+            case MAHASISWA -> repository.findMahasiswaByNim(session.getUserId())
                     .map(List::of)
                     .orElseGet(List::of);
             case DOSEN -> mahasiswaBimbingan(session);
@@ -58,7 +58,7 @@ public class KhsService {
             case DEKAN -> {
                 List<Mahasiswa> hasil = new ArrayList<>();
                 for (Prodi prodi : prodiDiFakultas(session)) {
-                    hasil.addAll(database.findMahasiswaByProdiId(prodi.id()));
+                    hasil.addAll(repository.findMahasiswaByProdiId(prodi.id()));
                 }
                 yield List.copyOf(hasil);
             }
@@ -79,21 +79,21 @@ public class KhsService {
 
     public List<Prodi> prodiDiFakultas(Session session) {
         requireRole(session, Role.DEKAN);
-        return database.findProdiByFakultas(session.getFakultasId());
+        return repository.findProdiByFakultas(session.getFakultasId());
     }
 
     public Khs getKhs(Session session, String nim, Periode periode) {
-        Mahasiswa mahasiswa = database.findMahasiswaByNim(nim)
+        Mahasiswa mahasiswa = repository.findMahasiswaByNim(nim)
                 .orElseThrow(() ->
                         new IllegalArgumentException("Mahasiswa tidak ditemukan."));
         cekBolehLihat(session, mahasiswa);
 
         List<KhsItem> items = new ArrayList<>();
-        for (Kelas kelas : database.findKelasByPeriode(periode)) {
+        for (Kelas kelas : repository.findKelasByPeriode(periode)) {
             if (!kelas.prodiId().equals(mahasiswa.prodiId()) || !kelas.published()) {
                 continue;
             }
-            Nilai nilai = database.findNilaiByNimAndKelas(nim, kelas).orElse(null);
+            Nilai nilai = repository.findNilaiByNimAndKelas(nim, kelas).orElse(null);
             if (nilai != null) {
                 items.add(new KhsItem(kelas, nilai));
             }
