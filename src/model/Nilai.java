@@ -8,7 +8,7 @@ public record Nilai(String nim, double tugas, double uts, double uas) {
     }
 
     public double nilaiAkhir() {
-        return tugas * 0.3 + uts * 0.3 + uas * 0.4;
+        return tugas * 0.5 + uts * 0.25 + uas * 0.25;
     }
 
     public String huruf() {
