@@ -8,15 +8,15 @@ public class Dosen extends User {
     private final String prodiJabatan;
     private final String fakultasJabatan;
 
-    public Dosen(String nidn, String nama, String prodiId) {
-        super(validasiNidn(nidn), "", "", TipeAkun.DOSEN, false);
-        this.nidn = wajib(nidn, "NIDN dosen wajib diisi.");
-        this.nama = wajib(nama, "Data dosen wajib diisi.");
-        this.prodiId = wajib(prodiId, "Data dosen wajib diisi.");
-        this.jabatan = Jabatan.NONE;
-        this.prodiJabatan = null;
-        this.fakultasJabatan = null;
-    }
+    // public Dosen(String nidn, String nama, String prodiId) {
+    //     super(validasiNidn(nidn), "", "", TipeAkun.DOSEN, false);
+    //     this.nidn = wajib(nidn, "NIDN dosen wajib diisi.");
+    //     this.nama = wajib(nama, "Data dosen wajib diisi.");
+    //     this.prodiId = wajib(prodiId, "Data dosen wajib diisi.");
+    //     this.jabatan = Jabatan.NONE;
+    //     this.prodiJabatan = null;
+    //     this.fakultasJabatan = null;
+    // }
 
     public Dosen(
             String nidn,

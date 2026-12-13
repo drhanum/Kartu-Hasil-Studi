@@ -6,14 +6,14 @@ public class Mahasiswa extends User {
     private final String prodiId;
     private final String nidnDosenPA;
 
-    public Mahasiswa(String nim, String nama, String prodiId, String nidnDosenPA) {
-        super(validasiNim(nim), "", "", TipeAkun.MAHASISWA, false);
-        validasiProfil(nim, nama, prodiId, nidnDosenPA);
-        this.nim = nim;
-        this.nama = nama;
-        this.prodiId = prodiId;
-        this.nidnDosenPA = nidnDosenPA;
-    }
+    // public Mahasiswa(String nim, String nama, String prodiId, String nidnDosenPA) {
+    //     super(validasiNim(nim), "", "", TipeAkun.MAHASISWA, false);
+    //     validasiProfil(nim, nama, prodiId, nidnDosenPA);
+    //     this.nim = nim;
+    //     this.nama = nama;
+    //     this.prodiId = prodiId;
+    //     this.nidnDosenPA = nidnDosenPA;
+    // }
 
     public Mahasiswa(
             String nim,
