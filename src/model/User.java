@@ -7,20 +7,10 @@ public class User {
     private final TipeAkun tipeAkun;
 
     public User(String id, String username, String password, TipeAkun tipeAkun) {
-        this(id, username, password, tipeAkun, true);
-    }
-
-    protected User(
-            String id,
-            String username,
-            String password,
-            TipeAkun tipeAkun,
-            boolean validateCredentials) {
         if (id == null || id.isBlank()
                 || tipeAkun == null
-                || (validateCredentials
-                && ((username == null || username.isBlank())
-                || (password == null || password.isBlank())))) {
+                || username == null || username.isBlank()
+                || password == null || password.isBlank()) {
             throw new IllegalArgumentException("Data akun wajib diisi.");
         }
         this.id = id;
@@ -28,6 +18,25 @@ public class User {
         this.password = password;
         this.tipeAkun = tipeAkun;
     }
+
+    // protected User(
+    //         String id,
+    //         String username,
+    //         String password,
+    //         TipeAkun tipeAkun,
+    //         boolean validateCredentials) {
+    //     if (id == null || id.isBlank()
+    //             || tipeAkun == null
+    //             || (validateCredentials
+    //             && ((username == null || username.isBlank())
+    //             || (password == null || password.isBlank())))) {
+    //         throw new IllegalArgumentException("Data akun wajib diisi.");
+    //     }
+    //     this.id = id;
+    //     this.username = username;
+    //     this.password = password;
+    //     this.tipeAkun = tipeAkun;
+    // }
 
     public String id() {
         return id;
